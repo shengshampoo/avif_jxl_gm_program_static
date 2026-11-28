@@ -40,9 +40,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: graphicsmagickmm-${{ matrix.os }}
-        path: ./graphicsmagickmm.tar.xz  
-    - name: Upload static program - libheifmm
-      uses: actions/upload-artifact@v4
-      with:
-        name: libheifmm-${{ matrix.os }}
-        path: ./libheifmm.tar.xz               
+        path: ./graphicsmagickmm.tar.xz    
