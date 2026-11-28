@@ -31,6 +31,7 @@ sed -i 's@libtiff.a@libtiff.a /usr/lib/libzstd.a /usr/lib/libdeflate.a /usr/lib/
 sed -i 's@libSDL2-2.0.so.0.3200.10@libSDL2.a@g' ./build.ninja
 sed -i 's@libwebpmux.so@libwebpmux.a@g' ./build.ninja
 sed -i 's@libwebp.so@libwebp.a@g' ./build.ninja
+sed -i 's@libjpeg.so@libjpeg.a@g' ./build.ninja
 ninja
 ninja install
 
