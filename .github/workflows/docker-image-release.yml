@@ -59,13 +59,4 @@ jobs:
         asset_name: graphicsmagickmm-${{ runner.os }}-${{ runner.arch }}.tar.xz
         tag: refs/tags/continuous
         overwrite: true
-        body: "fully static graphicsmagick binary using alpine linux docker containers"
-
-    - name: Upload binaries to release - libheif
-      uses: svenstaro/upload-release-action@v2
-      with:
-        file: ./libheifmm.tar.xz
-        asset_name: libheifmm-${{ runner.os }}-${{ runner.arch }}.tar.xz
-        tag: refs/tags/continuous
-        overwrite: true
-        body: "fully static libheif binary using alpine linux docker containers"            
+        body: "fully static graphicsmagick binary using alpine linux docker containers"         
