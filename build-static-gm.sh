@@ -54,6 +54,15 @@ LDFLAGS="-static --static -no-pie -s" ./configure --prefix=/usr
 make
 make install
 
+# JBIG-KIT
+cd $WORKSPACE
+curl -s https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-2.2.tar.gz | tar vx --gzip
+cd jbigkit-2.2
+make
+cp libjbig/*.h /usr/include/
+cp libjbig/*.a /usr/lib/
+cp pbmtools/jbgtopbm pbmtools/pbmtojbg /usr/bin/
+
 # graphicsmagick
 cd $WORKSPACE
 aq=$(curl -sL https://sourceforge.net/projects/graphicsmagick/best_release.json | jq -r '.platform_releases.linux.filename' | sed 's/.*\///' | sed 's/.tar.*$//')
@@ -66,7 +75,7 @@ sed -i '26003s@-gt 0@-gt 20@' ./configure
 sed -i '25939s@no@yes@' ./configure
 sed -i '32960s@-gt 0@-gt 20@' ./configure
 LDFLAGS="-static --static -no-pie -s -lde265 -lheif -lbrotlienc -lbrotlidec -lbrotlicommon -lavif -laom -lgav1 -ldav1d -lSvtAv1Enc -lrav1e -lyuv -ldeflate -lstdc++ -lz" \ 
- ./configure --prefix=/usr/local/graphicsmagickmm --without-x --with-tcmalloc --with-lcms2=yes 
+ ./configure --prefix=/usr/local/graphicsmagickmm --without-x --with-tcmalloc --with-lcms2=yes --with-jbig=yes
 make
 make install
 
