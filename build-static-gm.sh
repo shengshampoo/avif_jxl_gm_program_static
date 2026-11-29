@@ -56,7 +56,7 @@ make install
 
 # JBIG-KIT
 cd $WORKSPACE
-curl -s https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-2.2.tar.gz | tar vx --gzip
+curl -s https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-2.2.tar.gz | tar x --gzip
 cd jbigkit-2.2
 make
 cp libjbig/*.h /usr/include/
@@ -65,10 +65,7 @@ cp pbmtools/jbgtopbm pbmtools/pbmtojbg /usr/bin/
 
 # graphicsmagick
 cd $WORKSPACE
-aq=$(curl -sL https://sourceforge.net/projects/graphicsmagick/best_release.json | jq -r '.platform_releases.linux.filename' | sed 's/.*\///' | sed 's/.tar.*$//')
-#curl -sL $(curl -sL https://sourceforge.net/projects/graphicsmagick/best_release.json | jq -r '.platform_releases.linux.url' | sed 's/?.*$//') | tar xv --xz
-#cd $aq
-curl -SL http://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.49/GraphicsMagick-1.3.49.tar.xz | tar vx --xz
+curl -SL http://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.49/GraphicsMagick-1.3.49.tar.xz | tar x --xz
 cd GraphicsMagick-1.3.49
 sed -i '32174s@-gt 0@-gt 20@' ./configure
 sed -i '26003s@-gt 0@-gt 20@' ./configure
