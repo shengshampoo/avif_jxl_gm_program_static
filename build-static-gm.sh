@@ -71,7 +71,7 @@ sed -i '32174s@-gt 0@-gt 20@' ./configure
 sed -i '26003s@-gt 0@-gt 20@' ./configure
 sed -i '25939s@no@yes@' ./configure
 sed -i '32960s@-gt 0@-gt 20@' ./configure
-LDFLAGS="-static --static -no-pie -s -lde265 -lheif -lbrotlienc -lbrotlidec -lbrotlicommon -lavif -laom -lgav1 -ldav1d -lSvtAv1Enc -lrav1e -lyuv -ldeflate -lstdc++ -lz" ./configure --prefix=/usr/local/graphicsmagickmm --without-x --with-tcmalloc --with-lcms2=yes --with-jbig=yes
+LDFLAGS="-static --static -no-pie -s" LIBS="-Wl,--start-group -lde265 -lheif -lbrotlienc -lbrotlidec -lbrotlicommon -lavif -laom -lgav1 -ldav1d -lSvtAv1Enc -lrav1e -lyuv -ldeflate -lstdc++ -lz -Wl,--end-group" ./configure --prefix=/usr/local/graphicsmagickmm --without-x --with-tcmalloc --with-lcms2=yes --with-jbig=yes
 make
 make install
 
