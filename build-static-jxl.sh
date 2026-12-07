@@ -47,6 +47,7 @@ cd OpenJPH && mkdir build0
 cd build0
 sed -i '/ZLIB::ZLIB/s/^/#&/' /usr/lib/cmake/tiff/tiff-targets.cmake
 cmake -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=MinSizeRel -DBUILD_SHARED_LIBS=OFF -DCMAKE_EXE_LINKER_FLAGS="-static --static -no-pie -s" ..
+sed -i 's@libtiff.so@libtiff.a@g'  ./build.ninja
 sed -i 's@libtiff.a@libtiff.a /usr/lib/libzstd.a /usr/lib/libdeflate.a /usr/lib/libz.a /usr/lib/libwebp.a /usr/lib/libjpeg.a /usr/lib/libpng.a /usr/lib/liblzma.a /usr/lib/libsharpyuv.a@g' ./build.ninja
 ninja
 ninja install
