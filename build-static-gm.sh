@@ -27,6 +27,7 @@ cmake -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=MinSizeRel -DBUILD
  -DZLIB_LIBRARY_RELEASE=/usr/lib/libz.a -DLIBSHARPYUV_LIBRARY=/usr/lib/libsharpyuv.a -DPNG_LIBRARY_RELEASE=/usr/lib/libpng.a \
  -DWITH_AOM_DECODER=true -DWITH_AOM_ENCODER=true -DWITH_SvtEnc=true -DWITH_DAV1D=true \
  -DWITH_OpenJPEG_DECODER=true -DWITH_OpenJPEG_ENCODER=true -DWITH_OPENJPH_ENCODER=true -DCMAKE_CXX_FLAGS="-fpermissive" ..
+sed -i 's@libtiff.so@libtiff.a@g'  ./build.ninja
 sed -i 's@libtiff.a@libtiff.a /usr/lib/libzstd.a /usr/lib/libdeflate.a /usr/lib/libz.a /usr/lib/libwebp.a /usr/lib/libjpeg.a /usr/lib/libpng.a /usr/lib/liblzma.a /usr/lib/libsharpyuv.a@g' ./build.ninja
 sed -i 's@libSDL2-2.0.so.0.3200.10@libSDL2.a@g' ./build.ninja
 sed -i 's@libwebpmux.so@libwebpmux.a@g' ./build.ninja
