@@ -66,12 +66,16 @@ cp pbmtools/jbgtopbm pbmtools/pbmtojbg /usr/bin/
 
 # graphicsmagick
 cd $WORKSPACE
-curl -SL http://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.49/GraphicsMagick-1.3.49.tar.xz | tar x --xz
-cd GraphicsMagick-1.3.49
-sed -i '32174s@-gt 0@-gt 20@' ./configure
-sed -i '26003s@-gt 0@-gt 20@' ./configure
-sed -i '25939s@no@yes@' ./configure
-sed -i '32960s@-gt 0@-gt 20@' ./configure
+curl -SL http://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.50/GraphicsMagick-1.3.50.tar.xz | tar x --xz
+cd GraphicsMagick-1.3.50
+# Modify only the 2nd $failed -gt 0 encountered after checking if TIFF package is complete
+sed -i '/checking if TIFF package is complete/,/\$failed -gt 0/ s/\$failed -gt 0/\$failed -gt 20/' ./configure
+# Modify only the first $failed before LIB_TCMALLOC=-ltcmalloc_minimal from -gt 0 to -ge 0
+tac configure | sed -E '/LIB_TCMALLOC=.*-ltcmalloc_minimal/,/test .*passed.* -gt 0/ { /test .*passed.* -gt 0/ { s/-gt 0/-ge 0/; :a; n; ba; } }' | tac > ./configure.tmp && mv ./configure.tmp ./configure
+sed -i "s/have_tcmalloc='no'/have_tcmalloc='yes'/g; s/LIB_TCMALLOC=''/LIB_TCMALLOC=''/g"  ./configure
+# Modify only the 2nd $failed -gt 0 encountered after checking if HEIF package is complete
+sed -i '/checking if HEIF package is complete/,/\$failed -gt 0/ s/\$failed -gt 0/\$failed -gt 20/' ./configure
+
 LDFLAGS="-static --static -no-pie -s -lde265 -lheif -lbrotlienc -lbrotlidec -lbrotlicommon -lavif -laom -lgav1 -ldav1d -lSvtAv1Enc -lrav1e -lyuv -ldeflate -lstdc++ -lz" ./configure --prefix=/usr/local/graphicsmagickmm --without-x --with-tcmalloc --with-lcms2=yes --with-jbig=yes
 make
 make install
