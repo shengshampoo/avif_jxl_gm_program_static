@@ -76,7 +76,7 @@ sed -i '/checking if TIFF package is complete/,/failed -gt 0/ {
 }' configure
 
 # Modify only the first "failed" before "LIB_TCMALLOC=-ltcmalloc_minimal" from "-gt 0" to "-ge 0"
-tac configure | sed -E '/LIB_TCMALLOC=-ltcmalloc_minimal/,/test \$passed -gt 0/ {
+tac configure | sed -E '/LIB_TCMALLOC=-ltcmalloc/,/test \$passed -gt 0/ {
   /test \$passed -gt 0/ s/-gt 0/-ge 0/
   :a; n; ba
 }' | tac > configure.tmp && mv configure.tmp configure
