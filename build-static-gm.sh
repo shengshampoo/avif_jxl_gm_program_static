@@ -89,7 +89,7 @@ sed -i '/checking if HEIF package is complete/,/failed -gt 0/ {
   n
   /failed -gt 0/ s/failed -gt 0/failed -gt 20/
 }' configure
-
+chmod +x configure
 LDFLAGS="-static -static-libgcc -no-pie -s" \
 LIBS="-lde265 -lheif -lbrotlienc -lbrotlidec -lbrotlicommon -lavif -laom -lgav1 -ldav1d -lSvtAv1Enc -lrav1e -lyuv -ldeflate -lstdc++ -lz" \
 ./configure \
